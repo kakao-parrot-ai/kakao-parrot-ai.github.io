@@ -90,7 +90,11 @@ button{font:inherit;color:inherit}
 <style>
 .feat{padding:34px 0 10px}
 .feat h2{font-size:28px;margin-bottom:14px}
-.tabs{display:grid;gap:18px}.grp h3{font-size:19px;margin:0 0 8px;color:var(--redd)}.grp h3 span{font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--mut);margin-left:6px}.adult{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #d7263d;background:#fff;color:#d7263d;font:700 11px/1 sans-serif}.row{display:flex;flex-wrap:wrap;gap:10px}
+.tabs{display:grid;gap:18px}.grp h3{font-size:19px;margin:0 0 8px;color:var(--redd)}.grp h3 span{font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--mut);margin-left:6px}.dm{display:inline-grid;place-items:center;height:22px;padding:0 6px;border-radius:6px;background:#1b4b8a;color:#fff;font:700 11px/1 sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend .n{font-style:normal;font-size:13px;opacity:.8}
+.adult{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #d7263d;background:#fff;color:#d7263d;font:700 11px/1 sans-serif}.row{display:flex;flex-wrap:wrap;gap:10px}
 .tab{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 16px;min-height:44px;cursor:pointer;text-align:start;display:flex;gap:10px;align-items:center}
 .tab[aria-selected=true]{border-color:var(--red);background:var(--red);color:#fff}
 .tab i{font-style:normal;font-size:13px;opacity:.8}
@@ -99,6 +103,12 @@ button{font:inherit;color:inherit}
 <section class="feat wrap" aria-labelledby="fh">
   <h2 id="fh">기능</h2>
   <div class="tabs" id="tabs" role="tablist"></div>
+  <ul class="legend" aria-label="표시 안내">
+    <li><b class="dm">1:1</b> 오픈채팅방 사용 금지 · Parrot 1:1 채팅에서만</li>
+    <li><b class="adult">19</b> 19세 이상</li>
+    <li><span aria-hidden="true">🔒</span> 비밀번호 필요</li>
+    <li><i class="n">3개</i> 명령어 수</li>
+  </ul>
   <input class="search" id="q" type="search" placeholder="명령어나 하고 싶은 일로 찾기 (예: 저장, 이어서)" aria-label="명령어 찾기">
 </section>
 
@@ -883,6 +893,7 @@ const FEATURES = [
   },
   {
     id: "sword",
+    dm: true,
     name: "검키우기",
     sub: "대장간 강화 게임",
     badge: "Parrot 1:1 채팅 전용",
@@ -961,6 +972,7 @@ const FEATURES = [
   {
     id: "lifesim",
     adult: true,
+    dm: true,
     name: "모의인생",
     sub: "원작 · 80억분의 1",
     lock: "c0eb8ed2",
@@ -1175,7 +1187,7 @@ const GROUPS = [
   { n: "도구", d: "봇 상태와 정보를 확인해요", ids: ["hardware", "battery", "info", "clock"] }
 ];
 function tabs() {
-  const btn = f => `<button class="tab" role="tab" id="t-${f.id}" aria-selected="${f.id === cur}" data-f="${f.id}">${esc(f.name)}${f.adult ? ' <b class="adult" aria-label="19세 이상">19</b>' : ""} <i>${f.lock && isLocked(f) ? "🔒" : f.cmds.length + "개"}</i></button>`;
+  const btn = f => `<button class="tab" role="tab" id="t-${f.id}" aria-selected="${f.id === cur}" data-f="${f.id}">${esc(f.name)}${f.dm ? ' <b class="dm" aria-label="오픈채팅방 사용 금지, 1:1 채팅 전용">1:1</b>' : ""}${f.adult ? ' <b class="adult" aria-label="19세 이상">19</b>' : ""} <i>${f.lock && isLocked(f) ? "🔒" : f.cmds.length + "개"}</i></button>`;
   const seen = {};
   const rows = GROUPS.map(g => {
     const fs = g.ids.map(id => FEATURES.find(f => f.id === id)).filter(Boolean);
