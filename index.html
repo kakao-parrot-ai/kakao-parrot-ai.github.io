@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
       <h1><small>런닝맨 팬덤 특화 카카오톡 챗봇</small>[AI] 𝐏𝐚𝐫𝐫𝐨𝐭<br>이용 도움말</h1>
       <p>Parrot과의 채팅에서 명령어를 입력하면 Parrot이 답해요. 아래에서 기능을 고르고, 궁금한 명령어를 눌러 보세요. 무슨 일을 하는지와 실제 대화 예시가 펼쳐집니다.</p>
       <a class="kakao" href="https://open.kakao.com/me/parrotai" target="_blank" rel="noopener"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#191600" d="M12 1C5.9 1 1 4.9 1 9.6c0 3 2 5.7 5.1 7.2l-1.2 4.1c-.1.4.3.7.6.5l4.8-3.2c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.7S18.1 1 12 1z"/></svg>카카오톡에서 Parrot과 대화하기</a>
-      <p class="warn">⚠️ 오픈채팅방에서 쓰면 안 되는 기능(1:1 전용·19세 이상 등)을 쓰다 적발되면 이용에 불이익이 생길 수 있으니 주의해 주세요.</p>
+      <p class="warn">⚠️ 오픈채팅방에서 쓰면 안 되는 기능(게임·19세 이상 등)을 쓰다 적발되면 이용에 불이익이 생길 수 있으니 주의해 주세요.</p>
       <p class="link">대화 예시는 실제 답변을 줄이거나 흉내 낸 것이라, 이름·숫자·문장은 그때그때 달라요.</p>
       <figure class="hc"><div id="hclock" role="img" aria-label="지금 한국 시간"></div><figcaption id="hcap">지금 한국 시간 · /현재시간</figcaption></figure>
       <div class="how"><span><b>1</b> 기능 고르기</span><span><b>2</b> 명령어 누르기</span><span><b>3</b> 채팅방에 입력</span></div>
@@ -91,6 +91,7 @@ button{font:inherit;color:inherit}
 .feat{padding:34px 0 10px}
 .feat h2{font-size:28px;margin-bottom:14px}
 .tabs{display:grid;gap:18px}.grp h3{font-size:19px;margin:0 0 8px;color:var(--redd)}.grp h3 span{font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--mut);margin-left:6px}.dm{display:inline-grid;place-items:center;height:22px;padding:0 6px;border-radius:6px;background:#1b4b8a;color:#fff;font:700 11px/1 sans-serif}
+.dmnote{display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px;font-size:14px;color:var(--mut)}.dmnote .dm{flex:none;margin-top:1px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
 .legend li{display:flex;align-items:center;gap:6px}
 .legend .n{font-style:normal;font-size:13px;opacity:.8}
@@ -457,6 +458,7 @@ const FEATURES = [
   },
   {
     id: "wordchain",
+    dm: true,
     name: "끝말잇기",
     sub: "여럿이 · AI와",
     intro: "채팅방 사람들과, 또는 AI와 끝말잇기를 해요. 방장이 게임을 만들고 사람들이 참가하면 시작해요. 단어는 앞에 ::를 붙여서 내고, 한 차례에 30초 안에 이어야 해요. 목숨은 3개, 마지막까지 남은 사람이 이겨요.",
@@ -477,7 +479,7 @@ const FEATURES = [
     ]
   },
   {
-    "id": "baseball",
+    "id": "baseball", "dm": true,
     "name": "숫자야구",
     "sub": "4자리 맞히기",
     "intro": "Parrot이 정한 네 자리 숫자를 10번 안에 맞히는 게임이에요. 숫자는 0~9 중 서로 다른 네 개예요. 자리와 숫자가 다 맞으면 스트라이크, 숫자만 맞고 자리가 다르면 볼이에요.",
@@ -541,7 +543,7 @@ const FEATURES = [
     ]
   },
   {
-    "id": "updown",
+    "id": "updown", "dm": true,
     "name": "업다운",
     "sub": "숫자 맞히기",
     "intro": "Parrot이 고른 숫자를 맞히는 게임이에요. 숫자를 부르면 정답보다 작은지(업) 큰지(다운) 알려 줘요.",
@@ -641,7 +643,7 @@ const FEATURES = [
     ]
   },
   {
-    "id": "invest",
+    "id": "invest", "dm": true,
     "name": "투자게임",
     "sub": "가상 주식·코인",
     "intro": "가상의 1,000만 원으로 실제 시세를 따라 주식과 코인을 사고팔아 보는 게임이에요. 국내 주식 20개, 해외 주식 20개, 코인 20개를 거래할 수 있고, 다른 사람들과 총자산 순위를 겨뤄요. 진짜 돈은 오가지 않아요.",
@@ -1219,6 +1221,7 @@ function render() {
   const sec = (t, a) => a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   $("feature").innerHTML = `
     <div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3><p>${esc(f.intro)}</p></div>${f.badge ? `<span class="badge">${esc(f.badge)}</span>` : ""}</div>
+    ${f.dm && !/오픈채팅방에서 쓰면/.test(f.intro + (f.lockMsg || "")) ? `<p class="dmnote"><b class="dm">1:1</b> Parrot과의 1:1 채팅에서만 할 수 있어요. 여러 명이 있는 오픈채팅방에서 쓰면 운영진이 직접 경고를 줄 수 있어요.</p>` : ""}
     ${rows.length ? `<ul class="list">${rows.map(([c, i]) => {
       const id = slug(f, i), on = open === id;
       return `<li class="cmd" id="${id}" ${on ? "data-open" : ""}>
