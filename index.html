@@ -41,6 +41,7 @@ button{font:inherit;color:inherit}
 .kakao{display:inline-flex;align-items:center;gap:8px;background:#fee500;color:#191600;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .kakao::before{content:"";width:22px;height:20px;background:#191600;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;clip-path:polygon(0 0,100% 0,100% 85%,40% 85%,22% 100%,26% 85%,0 85%)}
 .kakao:hover{filter:brightness(.96)}
+.hero p.warn{margin:14px 0 0;font-size:13px;line-height:1.45;background:rgba(0,0,0,.18);border-radius:10px;padding:7px 11px;max-width:34em}
 .hero p.link{margin:12px 0 18px;font-size:14px;opacity:.9}
 .hc{margin:0 0 20px}
 #hclock{display:grid;gap:3px;width:max-content}#hclock div{display:flex;gap:3px}#hclock i{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.14)}#hclock i.on{background:#ffcc33}
@@ -58,6 +59,7 @@ button{font:inherit;color:inherit}
       <h1><small>카카오톡 챗봇</small>[AI] 𝐏𝐚𝐫𝐫𝐨𝐭<br>이용 도움말</h1>
       <p>Parrot과의 채팅에서 명령어를 입력하면 Parrot이 답해요. 아래에서 기능을 고르고, 궁금한 명령어를 눌러 보세요. 무슨 일을 하는지와 실제 대화 예시가 펼쳐집니다.</p>
       <a class="kakao" href="https://open.kakao.com/me/parrotai" target="_blank" rel="noopener">카카오톡에서 Parrot과 대화하기</a>
+      <p class="warn">⚠️ 오픈채팅방에서 쓰면 안 되는 기능(1:1 전용·19세 이상 등)을 쓰다 적발되면 이용에 불이익이 생길 수 있으니 주의해 주세요.</p>
       <p class="link">대화 예시는 실제 답변을 줄이거나 흉내 낸 것이라, 이름·숫자·문장은 그때그때 달라요.</p>
       <figure class="hc"><div id="hclock" role="img" aria-label="지금 한국 시간"></div><figcaption id="hcap">지금 한국 시간 · /현재시간</figcaption></figure>
       <div class="how"><span><b>1</b> 기능 고르기</span><span><b>2</b> 명령어 누르기</span><span><b>3</b> 채팅방에 입력</span></div>
