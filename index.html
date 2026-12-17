@@ -130,6 +130,9 @@ button{font:inherit;color:inherit}
 .bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
 .who{font-size:13px;color:light-dark(#3b4a57,#c9d6e1);margin-bottom:-4px}
 .none{padding:30px 0;color:var(--mut)}
+.pick{margin:8px 0 10px;padding:26px 22px;border:2px dashed var(--line);border-radius:18px;text-align:center}
+.pick b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;margin-bottom:6px}
+.pick p{margin:0;color:var(--mut)}
 .lock{max-width:460px;margin:26px 0 10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
 .lock h4{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:22px;margin:0 0 6px}
 .lock p{margin:0 0 14px;color:var(--mut)}
@@ -1139,9 +1142,7 @@ const FEATURES = [
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cur = FEATURES[0].id, open = null, q = "";
-try { cur = localStorage.getItem("parrot-feat") || cur; } catch (e) {}
-if (!FEATURES.some(f => f.id === cur)) cur = FEATURES[0].id;
+let cur = null, open = null, q = "";
 
 let unlocked = {};
 const hash = t => { let h = 0x811c9dc5; for (const c of "parrot:" + t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); };
@@ -1188,6 +1189,11 @@ function tabs() {
 
 function render() {
   const f = FEATURES.find(x => x.id === cur);
+  if (!f) {
+    $("q").hidden = true;
+    $("feature").innerHTML = `<div class="pick"><b>👆 어떤 기능이 궁금하세요?</b><p>위에서 쓰고 싶은 기능을 누르면 명령어와 사용법, 실제 대화 예시가 여기에 펼쳐져요.</p></div>`;
+    return;
+  }
   $("q").hidden = isLocked(f);
   if (isLocked(f)) {
     $("feature").innerHTML = `<div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3></div><span class="badge">🔒 비밀번호</span></div>
@@ -1220,6 +1226,7 @@ function fromHash() {
   const h = location.hash.slice(1);
   const f = FEATURES.find(x => h === x.id || h.startsWith(x.id + "-"));
   if (f) { if (f.id !== cur || f.lock) delete unlocked[f.id]; cur = f.id; open = h !== f.id ? h : null; }
+  else { cur = null; open = null; }
   tabs(); render();
   if (open && $(open)) $(open).scrollIntoView({ block: "start", behavior: "smooth" });
 }
@@ -1227,7 +1234,6 @@ function fromHash() {
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b) return;
   cur = b.dataset.f; open = null; delete unlocked[cur];
-  try { localStorage.setItem("parrot-feat", cur); } catch (err) {}
   history.replaceState(null, "", "#" + cur);
   tabs(); render();
 });
