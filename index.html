@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4efe8,#22201d);--ink:light-dark(#2f2b28,#efe8df);--mut:light-dark(#766b61,#b5aa9e);--red:#66705f;--redd:light-dark(#56614f,#b7c2aa);--blue:light-dark(#5e554d,#d2c6b8);--yel:#ece3d6;--card:light-dark(#fffdfa,#2c2925);--line:light-dark(#e2d8cc,#433d37);--chat:light-dark(#d9d0c4,#38332e);--taupe:#8d7e71}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Black Han Sans","Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
 code{font-family:inherit;overflow-wrap:anywhere}
 button{font:inherit;color:inherit}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
   <div class="wrap">
     <div>
       <h1><small>런닝맨 팬덤 특화 카카오톡 챗봇</small><span class="ttl">[AI] 𝐏𝐚𝐫𝐫𝐨𝐭 이용 도움말</span></h1>
-      <p>Parrot과의 채팅에서 명령어를 입력하면 Parrot이 답해요. 아래에서 기능을 고르고, 궁금한 명령어를 눌러 보세요. 무슨 일을 하는지와 실제 대화 예시가 펼쳐집니다.</p>
+      <p>Parrot과의 채팅에서 명령어를 입력하면 Parrot이 답해요.<br>아래에서 기능을 고르고, 궁금한 명령어를 눌러 보세요.<br>무슨 일을 하는지와 실제 대화 예시가 펼쳐집니다.</p>
       <a class="kakao" href="https://open.kakao.com/me/parrotai" target="_blank" rel="noopener"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#2f2b28" d="M12 1C5.9 1 1 4.9 1 9.6c0 3 2 5.7 5.1 7.2l-1.2 4.1c-.1.4.3.7.6.5l4.8-3.2c.6.1 1.1.1 1.7.1 6.1 0 11-3.9 11-8.7S18.1 1 12 1z"/></svg>카카오톡에서 Parrot과 대화하기</a>
       <p class="warn">⚠️ 오픈채팅방에서 쓰면 안 되는 기능(게임·19세 이상 등)을 쓰다 적발되면 이용에 불이익이 생길 수 있으니 주의해 주세요.</p>
       <p class="link">대화 예시는 실제 답변을 줄이거나 흉내 낸 것이라, 이름·숫자·문장은 그때그때 달라요.</p>
@@ -149,9 +149,9 @@ footer{padding:22px 0 30px;color:var(--mut);font-size:14px}
 <section class="tips">
   <div class="wrap">
     <h2>알아 두면 좋은 점</h2>
-    <div><h3>사이트에 있는 그대로</h3><p>! 나 / 는 메시지 맨 앞에 써요. 명령어는 이 사이트에 적힌 모양 그대로만 작동해요. 아무 말이나 덧붙이면 반응하지 않을 수 있어요.</p></div>
-    <div><h3>! 는 AI, / 는 명령어</h3><p>느낌표로 시작하면 AI와 대화하고, 슬래시로 시작하면 정해진 기능이 실행돼요. 게임 중 번호 질문에는 번호만 입력하면 돼요.</p></div>
-    <div><h3>내 것은 나만</h3><p>진행 중인 게임이나 질문에는 그걸 시작한 사람만 답할 수 있어요. 같은 방의 다른 사람이 번호를 입력해도 반영되지 않아요.</p></div>
+    <div><h3>사이트에 있는 그대로</h3><p>!<br>나 / 는 메시지 맨 앞에 써요.<br>명령어는 이 사이트에 적힌 모양 그대로만 작동해요.<br>아무 말이나 덧붙이면 반응하지 않을 수 있어요.</p></div>
+    <div><h3>! 는 AI, / 는 명령어</h3><p>느낌표로 시작하면 AI와 대화하고, 슬래시로 시작하면 정해진 기능이 실행돼요.<br>게임 중 번호 질문에는 번호만 입력하면 돼요.</p></div>
+    <div><h3>내 것은 나만</h3><p>진행 중인 게임이나 질문에는 그걸 시작한 사람만 답할 수 있어요.<br>같은 방의 다른 사람이 번호를 입력해도 반영되지 않아요.</p></div>
   </div>
   <p class="credit">[AI] 𝐏𝐚𝐫𝐫𝐨𝐭 · Owned by 𝐍𝐨𝐯𝐚-𝐔𝐧𝐢𝐭𝐞𝐝</p>
 </section>
@@ -1139,6 +1139,7 @@ const FEATURES = [
 ];
 
 const $ = id => document.getElementById(id);
+const brs = s => esc(s).replace(/([.!?])\s+(?=\S)/g, "$1<br>");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cur = null, open = null, q = "";
 
@@ -1198,16 +1199,16 @@ function render() {
   $("q").hidden = isLocked(f);
   if (isLocked(f)) {
     $("feature").innerHTML = `<div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3></div><span class="badge">🔒 비밀번호</span></div>
-      <div class="lock"><h4>비밀번호가 필요해요</h4><p>${esc(f.lockMsg)}</p>
+      <div class="lock"><h4>비밀번호가 필요해요</h4><p>${brs(f.lockMsg)}</p>
       <form id="lf"><input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="임시 비밀번호 (예: AbCd1234)" aria-label="임시 비밀번호" maxlength="8"><button>들어가기</button></form><p class="err" id="perr" role="alert"></p></div>`;
     return;
   }
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hit = c => !words.length || words.every(w => [c.c, c.s, c.what].concat(c.how, c.note).join(" ").toLowerCase().includes(w));
   const rows = f.cmds.map((c, i) => [c, i]).filter(([c]) => hit(c));
-  const sec = (t, a) => a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const sec = (t, a) => a.length ? `<h4>${t}</h4><ul>${a.map(x => `<li>${brs(x)}</li>`).join("")}</ul>` : "";
   $("feature").innerHTML = `
-    <div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3><p>${esc(f.intro)}</p></div>${f.badge ? `<span class="badge">${esc(f.badge)}</span>` : ""}</div>
+    <div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3><p>${brs(f.intro)}</p></div>${f.badge ? `<span class="badge">${esc(f.badge)}</span>` : ""}</div>
     ${f.dm && !/오픈채팅방에서 쓰면/.test(f.intro + (f.lockMsg || "")) ? `<p class="dmnote"><b class="dm">1:1</b> Parrot과의 1:1 채팅에서만 할 수 있어요. 여러 명이 있는 오픈채팅방에서 쓰면 운영진이 직접 경고를 줄 수 있어요.</p>` : ""}
     ${rows.length ? `<ul class="list">${rows.map(([c, i]) => {
       const id = slug(f, i), on = open === id;
@@ -1215,7 +1216,7 @@ function render() {
         <button aria-expanded="${on}" data-c="${id}"><code>${esc(c.c)}</code><span class="s">${esc(c.s)}</span><span class="ar" aria-hidden="true">›</span></button>
         <div class="det">
           <div>
-            <h4>무슨 기능인가요</h4><p>${esc(c.what)}</p>
+            <h4>무슨 기능인가요</h4><p>${brs(c.what)}</p>
             ${sec("쓰는 방법", c.how)}${sec("알아 둘 점", c.note)}
             ${/^[\/!]/.test(c.c) && !c.c.includes(":") && !/질문|닉네임/.test(c.c) ? `<button class="copy" data-copy="${esc(c.c)}">명령어 복사</button>` : ""}
           </div>

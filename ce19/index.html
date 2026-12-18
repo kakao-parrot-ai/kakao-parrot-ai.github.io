@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4efe8,#22201d);--ink:light-dark(#2f2b28,#efe8df);--mut:light-dark(#766b61,#b5aa9e);--sage:#66705f;--card:light-dark(#fffdfa,#2c2925);--line:light-dark(#e2d8cc,#433d37);--clay:#a65f4f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Black Han Sans","Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0}
 button{font:inherit}
 :focus-visible{outline:3px solid #efe6da;outline-offset:2px}
@@ -47,7 +47,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
   <div class="wrap">
     <small>운영진용 · 런닝맨 팬덤 특화 카카오톡 챗봇</small>
     <h1>[AI] 𝐏𝐚𝐫𝐫𝐨𝐭<br>19세 인증 임시 비밀번호 만들기</h1>
-    <p>19세 인증을 마친 이용자에게 전달할 임시 비밀번호를 만들어요. 이 비밀번호로 도움말 사이트의 19세 이상 기능 설명을 열 수 있어요.</p>
+    <p>19세 인증을 마친 이용자에게 전달할 임시 비밀번호를 만들어요.<br>이 비밀번호로 도움말 사이트의 19세 이상 기능 설명을 열 수 있어요.</p>
   </div>
 </header>
 <main>
@@ -63,9 +63,9 @@ main{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
     <p class="msg" id="msg" role="status"></p>
   </section>
   <ul class="info">
-    <li>형식은 알파벳 4자리 + 숫자 4자리예요. 알파벳은 대·소문자가 섞여 나오고, 입력할 때 대·소문자를 구분해요.</li>
+    <li>형식은 알파벳 4자리 + 숫자 4자리예요.<br>알파벳은 대·소문자가 섞여 나오고, 입력할 때 대·소문자를 구분해요.</li>
     <li>만든 뒤 300초(5분) 동안만 쓸 수 있어요.</li>
-    <li>한 번에 하나만 만들 수 있어요. 지금 비밀번호가 살아 있는 동안에는 Generate 버튼이 꺼져 있어요.</li>
+    <li>한 번에 하나만 만들 수 있어요.<br>지금 비밀번호가 살아 있는 동안에는 Generate 버튼이 꺼져 있어요.</li>
   </ul>
 </main>
 <script>
