@@ -133,6 +133,7 @@ button{font:inherit;color:inherit}
 .lock input{flex:1 1 180px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 .lock button{background:var(--red);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:46px;cursor:pointer}
 .lock .err{color:var(--redd);margin:10px 0 0;min-height:1.5em}
+.lock .warn{font-size:13px;color:var(--mut);margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
 @media(max-width:720px){.det{grid-template-columns:1fr}.cmd>button{grid-template-columns:minmax(0,1fr) 28px}.cmd .s{grid-column:1;grid-row:2;font-size:15px;color:var(--mut)}.cmd .ar{grid-row:1/3;grid-column:2}.fintro{grid-template-columns:1fr}}
 </style>
 <main class="feature wrap" id="feature" aria-live="polite"></main>
@@ -1156,6 +1157,8 @@ function ceCode(t) {
   if (ceFnv(String(d).padStart(4, "0")) === "d186ea80") d = (d + 1 + (x % 9)) % 10000;
   return s + String(d).padStart(4, "0");
 }
+const REC_API = "";   // 19세 인증 기록 API 주소 (Cloudflare Worker, 끝에 / 없이)
+function recLog(o) { if (!REC_API) return; try { fetch(REC_API + "/log", { method: "POST", body: JSON.stringify(o), keepalive: true }).catch(() => {}); } catch (e) {} }
 function ceValid(v) { const now = Math.floor(Date.now() / 1000); for (let t = now - CE.ttl - 30; t <= now + 30; t++) if (ceCode(t) === v) return t + CE.ttl - now; return 0; }
 const isLocked = f => f.lock && unlocked[f.id] !== f.lock;
 const FONT = {"0":["■■■■","■□□■","■□□■","■□□■","■■■■"],"1":["□□■□","□■■□","□□■□","□□■□","□■■■"],"2":["■■■■","□□□■","■■■■","■□□□","■■■■"],"3":["■■■■","□□□■","■■■■","□□□■","■■■■"],"4":["■□□■","■□□■","■■■■","□□□■","□□□■"],"5":["■■■■","■□□□","■■■■","□□□■","■■■■"],"6":["■■■■","■□□□","■■■■","■□□■","■■■■"],"7":["■■■■","□□□■","□□■□","□■□□","□■□□"],"8":["■■■■","■□□■","■■■■","■□□■","■■■■"],"9":["■■■■","■□□■","■■■■","□□□■","■■■■"],":":["□","■","□","■","□"]};
@@ -1209,7 +1212,7 @@ function render() {
   if (isLocked(f)) {
     $("feature").innerHTML = `<div class="fintro"><div><h3>${esc(f.name)}${f.sub ? ` <span style="font-size:.6em;color:var(--mut)">${esc(f.sub)}</span>` : ""}</h3></div><span class="badge">🔒 비밀번호</span></div>
       <div class="lock"><h4>비밀번호가 필요해요</h4><p>${brs(f.lockMsg)}</p>
-      <form id="lf"><input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="임시 비밀번호 (예: AbCd1234)" aria-label="임시 비밀번호" maxlength="8"><button>들어가기</button></form><p class="err" id="perr" role="alert"></p></div>`;
+      <form id="lf"><input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="임시 비밀번호 (예: AbCd1234)" aria-label="임시 비밀번호" maxlength="8"><button>들어가기</button></form><p class="err" id="perr" role="alert"></p><p class="warn">🛡️ ${brs("운영진과 합의하지 않은 방법으로 비밀번호를 얻거나 입력하면 기록이 남아 반드시 확인돼요. 부정한 이용이 확인되면 Parrot 이용이 제한될 수 있어요.")}</p></div>`;
     return;
   }
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -1255,6 +1258,7 @@ $("feature").addEventListener("submit", e => {
   const mk = (() => { let h = 0x811c9dc5; for (const c of "parrot:" + v.toLowerCase()) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); })() === "c0eb8ed2";   // 마스터키
   if (f.lock === "ce19" && (mk || ceValid(v))) {
     unlocked[f.id] = f.lock;
+    recLog(mk ? { k: "use", m: 1 } : { k: "use", c: v });
     render();
   } else { $("perr").textContent = "비밀번호가 맞지 않거나 5분이 지났어요."; $("pw").select(); }
 });

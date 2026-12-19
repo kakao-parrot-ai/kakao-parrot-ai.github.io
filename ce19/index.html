@@ -92,6 +92,8 @@ function ceCode(t) {
   if (ceFnv(String(d).padStart(4, "0")) === "d186ea80") d = (d + 1 + (x % 9)) % 10000;
   return s + String(d).padStart(4, "0");
 }
+const REC_API = "";   // 19세 인증 기록 API 주소 (Cloudflare Worker, 끝에 / 없이)
+function recLog(o) { if (!REC_API) return; try { fetch(REC_API + "/log", { method: "POST", body: JSON.stringify(o), keepalive: true }).catch(() => {}); } catch (e) {} }
 function ceValid(v) { const now = Math.floor(Date.now() / 1000); for (let t = now - CE.ttl - 30; t <= now + 30; t++) if (ceCode(t) === v) return t + CE.ttl - now; return 0; }
 const $ = id => document.getElementById(id);
 const KEY = "parrot-ce19-active";
@@ -121,6 +123,7 @@ $("gen").addEventListener("click", () => {
   if (act && act.t + CE.ttl > nowS()) return;
   act = { t: nowS() };
   try { localStorage.setItem(KEY, JSON.stringify(act)); } catch (e) {}
+  recLog({ k: "issue", c: ceCode(act.t) });
   $("msg").textContent = "새 임시 비밀번호를 만들었어요.";
   tick();
 });
