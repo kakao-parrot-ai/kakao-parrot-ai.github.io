@@ -102,7 +102,16 @@ try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && typeof
 const nowS = () => Math.floor(Date.now() / 1000);
 function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 function draw() {
-  const left = act ? act.t + CE.ttl - nowS() : 0;
+  let left = act ? act.t + CE.ttl - nowS() : 0;
+  // 만료되고 5분이 더 지나면 처음(만든 적 없는 화면)으로 되돌림
+  if (act && left <= -CE.ttl) {
+    act = null; left = 0;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $("code").className = "code none"; $("code").textContent = "아직 만들지 않았어요";
+    $("tm").textContent = "-:--"; $("bar").style.width = "0%";
+    $("state").textContent = "Generate를 눌러 만들어요"; $("msg").textContent = "";
+    clearInterval(timer); timer = null;
+  }
   if (act && left > 0) {
     $("code").className = "code"; $("code").textContent = ceCode(act.t);
     $("tm").textContent = fmt(left); $("bar").style.width = (left / CE.ttl * 100) + "%";
@@ -113,7 +122,6 @@ function draw() {
     $("tm").textContent = "0:00"; $("bar").style.width = "0%";
     $("state").textContent = "시간이 지나 더는 쓸 수 없어요";
     $("gen").disabled = false; $("copy").disabled = true;
-    clearInterval(timer); timer = null;
   } else {
     $("gen").disabled = false; $("copy").disabled = true;
   }
